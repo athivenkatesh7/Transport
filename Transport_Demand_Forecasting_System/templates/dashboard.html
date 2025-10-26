@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<h2>📊 Transport Dashboard</h2>
+<div class="section">
+<h3>Bus Summary</h3>
+<div class="table-container">{{ bus_table|safe }}</div>
+</div>
+<div class="section">
+<h3>Day-wise Demand</h3>
+<div class="table-container">{{ day_table|safe }}</div>
+</div>
+<div style="text-align:center;">
+<a href="/" class="btn">⬅ Back Home</a>
+<a href="/forecast" class="btn">🔮 Predict Demand</a>
+</div>
+</div>
+</body>
+</html>

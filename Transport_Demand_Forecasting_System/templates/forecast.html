@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forecast Demand</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<h2>🔮 Predict Bus Demand</h2>
+<form method="POST">
+<label for="day">Select Day:</label>
+<select name="day" id="day" required>
+<option value="Monday">Monday</option>
+<option value="Tuesday">Tuesday</option>
+<option value="Wednesday">Wednesday</option>
+<option value="Thursday">Thursday</option>
+<option value="Friday">Friday</option>
+<option value="Saturday">Saturday</option>
+</select>
+<label for="bus_no">Bus Number:</label>
+<input type="number" name="bus_no" id="bus_no" min="1" max="10" required placeholder="Enter bus number">
+<button type="submit">🚀 Predict Demand</button>
+</form>
+{% if prediction %}
+<div class="prediction-result">
+<p>Predicted number of students: <strong>{{ prediction }}</strong></p>
+</div>
+{% endif %}
+<div style="text-align:center;">
+<a href="/" class="btn">⬅ Back Home</a>
+<a href="/dashboard" class="btn">📊 View Dashboard</a>
+</div>
+</div>
+</body>
+</html>
